@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Sales Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="top-right-home">
+    <a class="btn btn-ghost" href="{{ url_for('home') }}" aria-label="Go to home">🏠 Home</a>
+</div>
+
+<div class="container">
+
+    <h1 class="page-title">Sales Analytics Dashboard</h1>
+
+    <p class="page-subtitle">Interactive charts powered by your uploaded dataset</p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <p>{{ total_sales if total_sales else "Data Not Available" }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Profit</h3>
+            <p>{{ total_profit if total_profit else "Data Not Available" }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Records</h3>
+            <p>{{ total_records }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Columns</h3>
+            <p>{{ total_columns }}</p>
+        </div>
+
+    </div>
+
+    <div class="analytics-box">
+
+        <div class="available">
+
+            <h2>✅ Available Analytics</h2>
+
+            <ul>
+                {% for item in available_analytics %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="missing">
+
+            <h2>❌ Data Not Available</h2>
+
+            <ul>
+                {% for item in missing_analytics %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+
+            <h3>Region Wise Sales</h3>
+
+            {% if region_labels|length > 0 %}
+                <canvas id="regionChart"></canvas>
+            {% else %}
+                <div class="no-data">
+                    Region data not available
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>City Wise Sales</h3>
+
+            {% if city_labels|length > 0 %}
+                <canvas id="cityChart"></canvas>
+            {% else %}
+                <div class="no-data">
+                    City data not available
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Category Analysis</h3>
+
+            {% if category_labels|length > 0 %}
+                <canvas id="categoryChart"></canvas>
+            {% else %}
+                <div class="no-data">
+                    Category data not available
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Monthly Sales Trend</h3>
+
+            {% if month_labels|length > 0 %}
+                <canvas id="monthlyChart"></canvas>
+            {% else %}
+                <div class="no-data">
+                    Date column not available
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Top Products</h3>
+
+            {% if product_labels|length > 0 %}
+                <canvas id="productChart"></canvas>
+            {% else %}
+                <div class="no-data">
+                    Product data not available
+                </div>
+            {% endif %}
+
+        </div>
+<div class="chart-card">
+
+    <h3>Country Wise Sales</h3>
+
+    {% if country_labels|length > 0 %}
+        <canvas id="countryChart"></canvas>
+    {% else %}
+        <div class="no-data">
+            Country data not available
+        </div>
+    {% endif %}
+
+</div>
+
+
+<div class="chart-card">
+
+    <h3>Top Customers</h3>
+
+    {% if customer_labels|length > 0 %}
+        <canvas id="customerChart"></canvas>
+    {% else %}
+        <div class="no-data">
+            Customer data not available
+        </div>
+    {% endif %}
+
+</div>
+
+
+<div class="chart-card">
+
+    <h3>Quantity Sold By Product</h3>
+
+    {% if quantity_labels|length > 0 %}
+        <canvas id="quantityChart"></canvas>
+    {% else %}
+        <div class="no-data">
+            Quantity data not available
+        </div>
+    {% endif %}
+
+</div>
+
+    <div class="actions" style="text-align:center; margin: 10px 0 26px;">
+        <a class="btn" href="{{ url_for('show_dataset') }}">Show Dataset</a>
+    </div>
+
+</div>
+
+<script>
+
+
+var regionLabels = JSON.parse('{{ region_labels|tojson|safe }}');
+var regionSales = JSON.parse('{{ region_sales|tojson|safe }}');
+
+var cityLabels = JSON.parse('{{ city_labels|tojson|safe }}');
+var citySales = JSON.parse('{{ city_sales|tojson|safe }}');
+
+var categoryLabels = JSON.parse('{{ category_labels|tojson|safe }}');
+var categorySales = JSON.parse('{{ category_sales|tojson|safe }}');
+
+var productLabels = JSON.parse('{{ product_labels|tojson|safe }}');
+var productSales = JSON.parse('{{ product_sales|tojson|safe }}');
+
+var monthLabels = JSON.parse('{{ month_labels|tojson|safe }}');
+var monthSales = JSON.parse('{{ month_sales|tojson|safe }}');
+
+var countryLabels = JSON.parse('{{ country_labels|tojson|safe }}');
+var countrySales = JSON.parse('{{ country_sales|tojson|safe }}');
+
+var customerLabels = JSON.parse('{{ customer_labels|tojson|safe }}');
+var customerSales = JSON.parse('{{ customer_sales|tojson|safe }}');
+
+var quantityLabels = JSON.parse('{{ quantity_labels|tojson|safe }}');
+var quantityValues = JSON.parse('{{ quantity_values|tojson|safe }}');
+
+</script>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Analytics Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Top-right actions -->
+    <div class="topbar">
+        <div class="brand">
+            <span class="brand-mark">📈</span>
+            <span class="brand-name">Sales Analytics</span>
+        </div>
+
+        <div class="topbar-actions">
+            <a class="btn btn-ghost" href="{{ url_for('login_page') }}">Login</a>
+            <a class="btn btn-primary" href="{{ url_for('signup_page') }}">Create Account</a>
+        </div>
+    </div>
+
+    <section class="home-hero" aria-label="Hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Turn your CSV into clear sales insights.</h1>
+            <p class="hero-subtitle">
+                Upload your dataset and instantly explore dashboards powered by real KPIs, interactive charts, and smart suggestions.
+            </p>
+
+            <div class="hero-lines">
+                <div class="hero-line">✨ Cleaned data & normalized columns</div>
+                <div class="hero-line">📊 KPIs that match your dataset</div>
+                <div class="hero-line">📌 Charts for Region, City, Category & more</div>
+            </div>
+
+            <div class="hero-trust">
+                <div class="trust-pill"><span class="pill-icon">⚡</span> Fast upload</div>
+                <div class="trust-pill"><span class="pill-icon">🛡️</span> Data-aware analytics</div>
+                <div class="trust-pill"><span class="pill-icon">🎯</span> Insight-first dashboards</div>
+            </div>
+
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="{{ url_for('signup_page') }}">Get Started</a>
+                <a class="btn btn-ghost" href="{{ url_for('upload_page') }}">Upload Dataset</a>
+            </div>
+        </div>
+
+        <!-- Decorative / professional “steps” teaser on the right for fuller layout -->
+        <div class="hero-side">
+            <div class="side-card">
+                <div class="side-card-title">What you’ll get</div>
+                <div class="side-list">
+                    <div class="side-item"><span class="side-icon">1</span> Total Sales & Profit</div>
+                    <div class="side-item"><span class="side-icon">2</span> Monthly trend view</div>
+                    <div class="side-item"><span class="side-icon">3</span> Top products & customers</div>
+                    <div class="side-item"><span class="side-icon">4</span> Quantity by product</div>
+                </div>
+            </div>
+
+            <div class="side-glow"></div>
+        </div>
+    </section>
+
+    <!-- How it works as card steps -->
+    <section class="steps-section" aria-label="How it works">
+        <div class="section-head">
+            <h2 class="section-title">How it works</h2>
+            <p class="section-subtitle">A simple 4-step workflow—built for quick analysis.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon step-icon-upload">⬆️</div>
+                <h3>Upload your CSV</h3>
+                <p>Drop in your sales file. We standardize column names and handle missing values.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon step-icon-kpi">📈</div>
+                <h3>View KPIs</h3>
+                <p>Get total sales, total profit, records, and dynamic analytics based on your dataset.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon step-icon-chart">📊</div>
+                <h3>Explore interactive charts</h3>
+                <p>Compare region, city, category, products, customers, and monthly trends.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon step-icon-smart">🧠</div>
+                <h3>Get smart suggestions</h3>
+                <p>Only show the analyses your columns support—no confusion, no empty dashboards.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Top-right Home button (fixed for all pages) -->
+<div class="top-right-home">
+    <a class="btn btn-ghost" href="{{ url_for('home') }}" aria-label="Go to home">🏠 Home</a>
+</div>
+
+</body>
+</html>
+

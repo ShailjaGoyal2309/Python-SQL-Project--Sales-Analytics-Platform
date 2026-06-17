@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Login</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="top-right-home">
+  <a class="btn btn-ghost" href="{{ url_for('home') }}" aria-label="Go to home">🏠 Home</a>
+</div>
+
+<div class="container">
+
+<h1 class="page-title">Welcome back</h1>
+
+<p class="page-subtitle">Sign in to view your sales dashboard</p>
+
+<form class="form-shell" action="/validate_login" method="POST">
+
+<label>Username</label>
+
+<input type="text"
+name="username"
+required>
+
+<label>Password</label>
+
+<input type="password"
+name="password"
+required>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<div class="switch-auth">
+  <p class="muted" style="text-align:center; margin-top:16px;">
+    Don't have an account? <a class="link" href="{{ url_for('signup_page') }}">SignIn</a>
+  </p>
+</div>
+
+</div>
+
+</body>
+
+</html>

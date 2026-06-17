@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Upload Dataset</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="top-right-home">
+  <a class="btn btn-ghost" href="{{ url_for('home') }}" aria-label="Go to home">🏠 Home</a>
+</div>
+
+<div class="container">
+
+<h1 class="page-title">Upload dataset</h1>
+
+<p class="page-subtitle">Choose a CSV file to generate charts</p>
+
+<form class="form-shell" action="/upload"
+method="POST"
+enctype="multipart/form-data">
+
+<input
+type="file"
+name="csv_file"
+accept=".csv"
+required>
+
+<button type="submit">
+
+Upload CSV
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>
